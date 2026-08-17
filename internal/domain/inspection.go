@@ -47,6 +47,11 @@ func RotateCabinOrder(sortedCabinIDs []string, night int) []string {
 
 // Clone returns a deep copy of the plan.
 func (p InspectionPlan) Clone() InspectionPlan {
+	if len(p.CabinOrder) > 0 {
+		order := make([]string, len(p.CabinOrder))
+		copy(order, p.CabinOrder)
+		p.CabinOrder = order
+	}
 	if p.DispatchedAt != nil {
 		t := *p.DispatchedAt
 		p.DispatchedAt = &t
